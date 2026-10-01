@@ -196,3 +196,22 @@ C4Context
     Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
     Rel(SystemC, customerA, "Sends e-mails to")
 ```
+
+Flowchart shapes:
+
+```mermaid
+flowchart TD
+    Form@{ shape: manual-input, label: "User fills in form" }
+    Docs@{ shape: docs, label: "Uploaded documents" }
+    Check@{ shape: procs, label: "Automated checks" }
+    Decision@{ shape: diam, label: "Application approved?" }
+    DB@{ shape: cyl, label: "Customer database" }
+    Letter@{ shape: stadium, label: "Send welcome email" }
+
+    Form --> Docs
+    Docs --> Check
+    Check --> Decision
+    Decision -->|Yes| DB
+    Decision -->|No| Form
+    DB --> Letter
+```
