@@ -29,3 +29,28 @@ usecase-beta
     Student --> Feedback
     Instructor --> Create
 ```
+
+Component Diagram:
+
+```mermaid
+flowchart LR
+    subgraph Kiosk["Kiosk (public touchscreen)"]
+        UI["Kiosk UI (new)"]
+        PT["Payment Terminal"]
+    end
+    subgraph Server["Shop server (shop LAN)"]
+        RS["Reservation Service (new)"]
+        DB[("Fleet Database")]
+    end
+    ST["Staff Terminal"]
+    PP["Payment Processor"]
+
+    UI -->|HTTPS| RS
+    UI -->|pay request| PT
+    RS -->|one transaction| DB
+    RS -->|authorize, capture, void| PP
+    ST -->|reads reservations, sets status| DB
+
+    classDef new fill:#e6f0ff,stroke:#2a6fdb,stroke-width:2px
+    class UI,RS new
+```
