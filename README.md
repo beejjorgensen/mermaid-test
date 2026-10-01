@@ -18,7 +18,7 @@ flowchart LR
 Use case:
 
 ```
-usecase
+usecase-beta
     actor Student
     actor Instructor
     Submit("Submit code")
