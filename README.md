@@ -54,3 +54,34 @@ flowchart LR
     classDef new fill:#e6f0ff,stroke:#2a6fdb,stroke-width:2px
     class UI,RS new
 ```
+
+Sequence Diagram:
+
+```mermaid
+sequenceDiagram
+    actor S as Student
+    participant GW as API Gateway
+    participant Sub as Submission Service
+    participant Q as Job Queue
+    participant G as Grader Worker
+    participant FB as Feedback Service
+
+    S->>GW: POST /submit
+    GW->>Sub: forward submission
+    Sub->>Q: enqueue job
+    Sub-->>GW: 202 Accepted
+    GW-->>S: job id
+
+    Q->>G: dispatch job
+    activate G
+    G->>G: run tests in sandbox
+    alt tests pass
+        G->>FB: results (all green)
+    else tests fail
+        G->>FB: results + failures
+    end
+    deactivate G
+
+    FB-->>S: feedback
+    Note over G,FB: Feedback may call an external LLM
+```
