@@ -1,1 +1,14 @@
 # mermaid-test
+
+```mermaid
+flowchart LR
+    Web["Web UI"] -->|"HTTPS"| GW["API Gateway"]
+    GW -->|"verify token"| Auth["Auth Service"]
+    GW -->|"submit code"| Sub["Submission Service"]
+    Sub -->|"enqueue job"| Q["Job Queue"]
+    Q -->|"dispatch"| Grader["Grader Workers"]
+    Grader -->|"test results"| DB["Database"]
+    Grader -->|"request hints"| Fb["Feedback Service"]
+    Fb -->|"prompt"| LLM["External LLM API"]
+    Auth -->|"back"| Web
+```
