@@ -111,3 +111,24 @@ stateDiagram-v2
         wallet, or bank transfer
     end note
 ```
+
+Mermaid architecture:
+
+```
+architecture-beta
+    group frontend(cloud)[Frontend]
+    group backend(cloud)[Backend]
+
+    service web(internet)[Website] in frontend
+    service mobile(internet)[Mobile App] in frontend
+    service api(server)[API Server] in backend
+    service auth(server)[Auth Service] in backend
+    service db(database)[Database] in backend
+    service files(disk)[File Storage] in backend
+
+    web:R --> L:api
+    mobile:R --> L:api
+    api:R --> L:auth
+    api:B --> T:db
+    db:R -- L:files
+```
