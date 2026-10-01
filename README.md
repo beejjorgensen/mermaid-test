@@ -85,3 +85,29 @@ sequenceDiagram
     FB-->>S: feedback
     Note over G,FB: Feedback may call an external LLM
 ```
+
+Mermaid live demo 1:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Placed
+    Placed --> Paid : payment received
+    Placed --> Cancelled : customer cancels
+    Paid --> Fulfilment
+
+    state Fulfilment {
+        [*] --> Packing
+        Packing --> Shipped : handed to courier
+        Shipped --> [*]
+    }
+
+    Fulfilment --> Delivered : courier confirms
+    Delivered --> [*]
+    Cancelled --> [*]
+
+    note right of Paid
+        Payment can be card,
+        wallet, or bank transfer
+    end note
+```
