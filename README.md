@@ -1,6 +1,7 @@
 # mermaid-test
 
-This is me just messing with Mermaid.
+This is me just messing with Mermaid. It seems you can't do `-beta`
+things on GitHub currently.
 
 Regular Flowchart:
 
