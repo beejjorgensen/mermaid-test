@@ -1,7 +1,7 @@
 # mermaid-test
 
 This is me just messing with Mermaid. It seems you can't do `-beta`
-things on GitHub currently.
+things on GitHub currently. Maybe they'll support it.
 
 Regular Flowchart:
 
